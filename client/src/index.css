@@ -1,0 +1,527 @@
+/* ============================================
+   ROOT TOKENS
+   ============================================ */
+:root {
+  /* colour */
+  --ink: #1a1712;
+  --indigo-deep: #1b2645;
+  --indigo: #2b3a67;
+  --indigo-soft: #e8ebf3;
+  --brass: #b98a3d;
+  --brass-dark: #96702e;
+  --forest: #3e6350;
+  --forest-soft: #e3ede7;
+  --stone: #eee9df;
+  --stone-dark: #ddd6c7;
+  --white: #ffffff;
+  --line: rgba(26, 23, 18, 0.12);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-card: 4px;
+  --max-width: 1160px;
+}
+
+/* ============================================
+   RESET / BASE
+   ============================================ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.5em;
+  color: var(--ink);
+}
+
+h1 { font-size: 2.5rem; line-height: 1.1; }
+h2 { font-size: 1.6rem; line-height: 1.2; }
+h3 { font-size: 1.2rem; line-height: 1.3; }
+
+p {
+  margin: 0 0 1em;
+  color: var(--indigo-deep);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--indigo-deep);
+  letter-spacing: -0.03em;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.nav a:hover {
+  color: var(--brass-dark);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--brass);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--brass-dark);
+}
+
+.btn-secondary {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.btn-secondary:hover {
+  background: var(--indigo-deep);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+
+.hero {
+  padding: 72px 0 64px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero .eyebrow {
+  margin-bottom: 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .hero h1 {
+    white-space: normal;
+  }
+}
+
+.hero p {
+  max-width: 650px;
+  margin-top: 22px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* ============================================
+   SEARCH & FILTERS
+   ============================================ */
+.search-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  margin-top: -28px;
+  position: relative;
+}
+
+.search-input {
+  flex: 2 1 220px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--stone);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--indigo);
+  background: var(--white);
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  align-items: center;
+  width: 100%;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--stone);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--indigo);
+}
+
+.chip.active {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: var(--white);
+}
+
+.checkbox-label {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--indigo-deep);
+}
+
+/* ============================================
+   ARTISAN CARDS / GRID
+   ============================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  position: relative;
+  transition: border-color 0.15s ease;
+  display: block;
+}
+
+.card:hover {
+  border-color: var(--brass);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--forest-soft);
+  color: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.card-trade {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: var(--forest);
+  text-transform: uppercase;
+}
+
+.card-bio {
+  font-size: 0.9rem;
+  color: var(--indigo-deep);
+  margin: 12px 0;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--brass-dark);
+}
+
+/* ============================================
+   VERIFIED BADGE
+   ============================================ */
+.badge-verified {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--forest-soft);
+  color: var(--forest);
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   RATING
+   ============================================ */
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.stars {
+  color: var(--brass);
+  letter-spacing: 1px;
+}
+
+.stars-empty {
+  color: var(--stone-dark);
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--indigo);
+}
+
+.input,
+textarea.input {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+
+.input:focus,
+textarea.input:focus {
+  outline: none;
+  border-color: var(--indigo);
+}
+
+textarea.input {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.error-text {
+  color: #a03d2f;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   BOOKING TICKET / CONFIRMATION
+   ============================================ */
+.ticket {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  position: relative;
+}
+
+.ticket-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--indigo-deep);
+  background: var(--indigo-soft);
+  border: 1px dashed var(--indigo);
+  border-radius: var(--radius-card);
+  padding: 10px 16px;
+  margin: 16px 0 24px;
+}
+
+.ticket-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 4px 16px;
+  font-size: 0.9rem;
+}
+
+.ticket-row dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--indigo);
+}
+
+.ticket-row dd {
+  margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .location {
+    font-size: 0.7rem;
+    padding-left: 8px;
+  }
+
+  .nav {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .search-bar {
+    margin-top: 16px;
+  }
+}

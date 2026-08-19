@@ -1,0 +1,16 @@
+{
+  "name": "artisan-finder-server",
+  "version": "1.0.0",
+  "description": "API + static server for Artisan Finder",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
